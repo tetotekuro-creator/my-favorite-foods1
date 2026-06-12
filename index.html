@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>私の好きな食べ物</title>
+    <!-- Google Fontsの読み込み -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <!-- CSSファイルを読み込む設定 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <body>
+    <!-- 1. ナビゲーションメニューの追加 -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="#intro">自己紹介</a></li>
+            <li><a href="#foods">好きな食べ物</a></li>
+            <li><a href="#gallery">今日のカフェギャラリー</a></li>
+        </ul>
+    </nav>
+
+    <header id="intro"> <!-- idを追加 -->
+        <h1>私の好きな食べ物紹介</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>自己紹介</h2>
+            <p>はじめまして！ HTMLとCSSを勉強中の初心者です。</p>
+        </section>
+
+        <section id="foods"> <!-- idを追加 -->
+            <h2>好きな食べ物ベスト3</h2>
+            <!-- （中身はそのまま） -->
+            <ul>
+                <li><a href="https://www.google.com/search?q=ケーキ" target="_blank">ケーキ</a>（特にチーズケーキ♥）</li>
+                <li><a href="https://www.google.com/search?q=焼肉" target="_blank">焼肉</a>（タンが大好きです）</li>
+                <li><a href="https://www.google.com/search?q=小籠包" target="_blank">小籠包</a>（汁がじゅわ～ってなるとこ）</li>
+            </ul>
+        </section>
+
+        <section id="gallery"> <!-- idを追加 -->
+            <h2>今日のカフェギャラリー</h2>
+            <!-- （中身はそのまま） -->
+            <div class="image-gallery">
+                <!-- 画像がある場合はここに書きます。今はサンプル画像を入れます -->
+                <img src="cafe.jpg.jpg" alt="カフェ" class="zoom-img">
+                <img src="cafe1.jpg.jpg" alt="カフェ1" class="zoom-img">
+                <img src="cafe2.jpg.jpg" alt="カフェ2" class="zoom-img">
+            </div>
+        </section>
+
+        <!-- クリックした時に大きく表示するための「暗い背景」と「大きな画像」の場所 -->
+        <div id="modal" class="modal">
+           <span class="close-btn">&times;</span>
+           <img class="modal-content" id="modal-img">
+        </div>
+    </main>
+
+    <a href="#" class="btn">もっと詳しく知りたい？</a>
+
+    <footer>
+        <p>&copy; 2026 もえか</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

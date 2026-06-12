@@ -1,0 +1,183 @@
+/* 全体の背景色と文字の色を変える */
+body {
+    background-color: #f9f9f9; /* 薄いグレー */
+    color: #333; /* 濃いグレー */
+    /* これを一番左に追加する */
+    font-family: 'Noto Sans JP', sans-serif; 
+    /* ...あとの設定はそのまま... */
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* 見出しのデザイン */
+h1 {
+    color: #ee406f; /* トマト色 */
+    text-align: center;
+    border-bottom: 3px solid #ee406f;
+}
+
+h2 {
+    color: #444;
+    background: #fff;
+    padding: 10px;
+    border-left: 5px solid #ee406f;
+}
+
+/* リストのデザイン */
+ul {
+    background: #ff769b;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+li {
+    color: #fffcfd;
+}
+
+/* 画像のサイズ調整 */
+img {
+    width: 100%;       /* 横幅を親要素（main）のいっぱいに広げる */
+    max-width: 400px;  /* でも、最大で400pxまでに制限する */
+    height: auto;      /* 高さは自動調整（縦横比を保つ） */
+    border-radius: 15px; /* 角を丸くする */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* 影をつけて浮かせた感じにする */
+    display: block;    /* 中央寄せの準備 */
+    margin: 20px auto; /* 上下に隙間を作り、左右中央に寄せる */
+}
+
+/* コンテンツ全体を中央に寄せ、幅を制限する */
+main {
+    max-width: 600px; /* 横幅を最大600pxにする */
+    margin: 0 auto;   /* 画面の真ん中に寄せる */
+    padding: 20px;
+}
+
+/* セクション（まとまり）ごとに隙間を作る */
+section {
+    margin-bottom: 40px; /* 下に40pxの隙間を作る */
+}
+
+/* ボタンのデザイン */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #ff769b; /* ピンク色 */
+    color: white;
+    text-decoration: none; /* 下線を消す */
+    border-radius: 25px;   /* 角を丸くする */
+    transition: 0.3s;      /* 変化をゆっくりにする */
+}
+
+/* マウスを乗せた時の動き（ホバー） */
+.btn:hover {
+    background-color: #e5533d; /* 少し濃い色にする */
+    transform: scale(1.05);    /* ちょっと大きくする */
+}
+
+/* 画像を横に並べる設定 */
+.image-gallery {
+    display: flex;        /* これが「横に並べる」魔法の言葉 */
+    justify-content: space-between; /* 画像同士の間に均等な隙間を作る */
+    gap: 10px;            /* 画像の間の具体的な隙間 */
+}
+
+.image-gallery img {
+    width: 30%;           /* 3枚並べるので、1枚あたり約3割の幅にする */
+    height: 150px;        /* 高さを揃える */
+    object-fit: cover;    /* 画像が横に伸びないように、良い感じに切り抜く */
+    cursor: pointer;      /* マウスを乗せた時に指マークにする */
+    transition: 0.3s;
+}
+
+.image-gallery img:hover {
+    opacity: 0.8;         /* マウスを乗せた時に少し透明にする */
+}
+
+/* 拡大画面（モーダル）のスタイル */
+.modal {
+    display: none;    /* 最初は隠しておく */
+    position: fixed;  /* 画面に固定 */
+    z-index: 100;     /* 一番手前に表示 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9); /* 背景を黒く透けさせる */
+}
+
+/* 拡大される画像 */
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    margin-top: 100px;
+}
+
+/* 閉じるボタン */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 画面の横幅が600px以下になった時の設定（スマホ用） */
+@media (max-width: 600px) {
+    .image-gallery {
+        flex-direction: column; /* 横並びを「縦並び」に変える */
+    }
+
+    .image-gallery img {
+        width: 100%;    /* 画像の幅を横いっぱいに広げる */
+        height: 200px;  /* 高さを少し出す */
+        margin-bottom: 10px; /* 画像の間に隙間を作る */
+    }
+
+    h1 {
+        font-size: 24px; /* 文字を少し小さくして収まりを良くする */
+    }
+}
+
+/* スムーススクロール（リンクを押したときにスルスル動く） */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ナビゲーションバーのデザイン */
+.navbar {
+    position: sticky; /* 画面の上に張り付く */
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.9); /* 少し透ける白 */
+    padding: 10px 0;
+    z-index: 10; /* 他の要素より手前に出す */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    background-color: #ff769b; /* ピンク色 */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none; /* 前につけた影を消す */
+}
+
+.navbar li {
+    margin: 0 15px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #ff6347;
+}
